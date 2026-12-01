@@ -1,0 +1,3 @@
+scene,frame,method,scale,width,height,max_disp,bm_block,sgbm_block,GT_assisted_range,runtime_sec,EPE_valid_px,Bad3_all_GT_pct,Coverage_pct,GT_within_search_pct,GT_evaluated_pixels
+0001,0001,StereoBM,0.5,960,540,64,15,5,True,0.0052,0.1248,10.7401,89.4386,100.0,518265
+0001,0001,StereoSGBM,0.5,960,540,64,15,5,True,0.0081,0.2011,6.8206,93.315,100.0,518265

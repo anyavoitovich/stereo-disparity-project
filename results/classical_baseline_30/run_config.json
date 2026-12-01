@@ -1,0 +1,140 @@
+{
+  "dataset_root": "/Users/anyavoitovich/Library/Mobile Documents/com~apple~CloudDocs/Downloads/dataset",
+  "run_directory": "/Users/anyavoitovich/PycharmProjects/stereo-disparity-project/results/classical_baseline_30",
+  "created": "2026-11-18T11:57:47",
+  "selected_pairs": [
+    [
+      "0001",
+      "0001"
+    ],
+    [
+      "0001",
+      "0125"
+    ],
+    [
+      "0001",
+      "0248"
+    ],
+    [
+      "0002",
+      "0001"
+    ],
+    [
+      "0002",
+      "0066"
+    ],
+    [
+      "0002",
+      "0131"
+    ],
+    [
+      "0004",
+      "0001"
+    ],
+    [
+      "0004",
+      "0049"
+    ],
+    [
+      "0004",
+      "0098"
+    ],
+    [
+      "0005",
+      "0001"
+    ],
+    [
+      "0005",
+      "0059"
+    ],
+    [
+      "0005",
+      "0116"
+    ],
+    [
+      "0006",
+      "0001"
+    ],
+    [
+      "0006",
+      "0096"
+    ],
+    [
+      "0006",
+      "0191"
+    ],
+    [
+      "0007",
+      "0001"
+    ],
+    [
+      "0007",
+      "0075"
+    ],
+    [
+      "0007",
+      "0148"
+    ],
+    [
+      "0008",
+      "0001"
+    ],
+    [
+      "0008",
+      "0089"
+    ],
+    [
+      "0008",
+      "0177"
+    ],
+    [
+      "0009",
+      "0001"
+    ],
+    [
+      "0009",
+      "0061"
+    ],
+    [
+      "0009",
+      "0122"
+    ],
+    [
+      "0010",
+      "0001"
+    ],
+    [
+      "0010",
+      "0061"
+    ],
+    [
+      "0010",
+      "0122"
+    ],
+    [
+      "0011",
+      "0001"
+    ],
+    [
+      "0011",
+      "0048"
+    ],
+    [
+      "0011",
+      "0095"
+    ]
+  ],
+  "scenes": 10,
+  "image_scale": 0.5,
+  "num_disparities": 256,
+  "methods": [
+    "StereoBM",
+    "StereoSGBM"
+  ],
+  "bm_block": 15,
+  "sgbm_block": 5,
+  "evaluation": "Identical OpenCV common valid disparity ROI for both methods. ROI invalid predictions are failures. Full-frame stats also provided.",
+  "note": "Fixed search range. ROI excludes geometrically unmatchable borders; no inpainting. GT=0 and NaN ignored.",
+  "opencv": "5.1.0",
+  "numpy": "2.5.5"
+}
