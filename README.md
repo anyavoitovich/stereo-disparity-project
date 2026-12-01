@@ -69,11 +69,11 @@ Download the left images, right images, and ground-truth disparity files from th
 
 Extract the following archives into a common dataset directory:
 
-```text
-train_frame_left.zip
-train_frame_right.zip
-train_disp1_left.zip
-```
+
+- **[train_frame_left.zip](https://darus.uni-stuttgart.de/file.xhtml?persistentId=doi:10.18419/DARUS-3376/14&version=2.0)**
+- **[train_frame_right.zip](https://darus.uni-stuttgart.de/file.xhtml?persistentId=doi:10.18419/DARUS-3376/15&version=2.0)**
+- **[train_disp1_left.zip](https://darus.uni-stuttgart.de/file.xhtml?persistentId=doi:10.18419/DARUS-3376/2&version=2.0)**
+
 
 The dataset does not need to be stored inside the GitHub repository.
 
