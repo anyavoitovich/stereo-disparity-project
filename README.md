@@ -83,8 +83,16 @@ The dataset does not need to be stored inside the GitHub repository.
 
 ```text
 stereo-disparity-project/
-├── stereo_pipeline.py
-├── run_experiment.py
+├── stereo_pipeline.py            # core loading / matching / evaluation (classical baseline)
+├── run_experiment.py             # runner for the StereoBM / StereoSGBM baseline
+├── experiments/
+│   └── simple_methods/           # SAD / SSD / ZNCC / Census + window-size sweep (see its README)
+├── results/
+│   ├── classical_baseline_30/    # Spring, 30 pairs, StereoBM vs StereoSGBM
+│   ├── middlebury_window_sweep/  # Middlebury, 24 scenes, simple matchers x 6 window sizes
+│   └── archive/                  # early pilot output (older protocol, max_disp 64)
+├── reports/
+│   └── middlebury_window_sweep.pdf
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -351,6 +359,21 @@ StereoSGBM achieved lower average disparity error and better prediction coverage
 
 These results represent a preliminary classical baseline rather than a complete benchmark.
 
+### Simple matchers and window sizes (Middlebury)
+
+Four simple matchers implemented from scratch (SAD, SSD, ZNCC, Census) and the two OpenCV methods were evaluated with window sizes 3, 5, 7, 11, 15 and 21 on 24 Middlebury 2021 scenes (960 × 540). Full report: [`reports/middlebury_window_sweep.pdf`](reports/middlebury_window_sweep.pdf); code: [`experiments/simple_methods/`](experiments/simple_methods/).
+
+| Method | Best window | Bad-3 | EPE | Low-texture Bad-3 |
+|---|---:|---:|---:|---:|
+| Census | 21 | 26.5% | 11.16 px | 31.7% |
+| SAD | 21 | 31.5% | 9.07 px | 39.3% |
+| ZNCC | 21 | 32.6% | 15.18 px | 37.3% |
+| SSD | 21 | 33.2% | 10.50 px | 39.8% |
+| OpenCV StereoBM | 21 | 35.1% | 5.55 px | 43.8% |
+| OpenCV StereoSGBM | 5 | **18.3%** | **2.39 px** | **19.9%** |
+
+Larger windows help the local matchers a lot (Bad-3 falls by about 31 points from 3 × 3 to 21 × 21), while StereoSGBM works best with small windows because its smoothness term already handles textureless areas. Low-texture pixels are roughly 1.5× more likely to be wrong than textured ones. The same experiment on Spring is pending the dataset download.
+
 ## 9. Continuing Development
 
 The project is structured to support additional stereo matching algorithms and evaluation experiments.
@@ -409,10 +432,12 @@ Completed:
 - Disparity estimation and evaluation pipeline.
 - Quantitative metrics and visual comparisons.
 - Initial experiments on 30 stereo pairs.
+- Simple from-scratch matchers (SAD, SSD, ZNCC, Census) and window-size sweep.
+- First low-texture vs textured evaluation (Middlebury).
 
 Planned:
-- Deep learning-based stereo matching.
-- Low-texture region evaluation.
+- Window-size sweep on Spring.
+- Deep learning-based stereo matching (RAFT-Stereo wrapper prepared in `experiments/simple_methods/`).
 - Robustness experiments.
 - Extended comparison and analysis.
 
